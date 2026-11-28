@@ -23,3 +23,11 @@ Open the new `feedly-clean-sidebar.user.js` and confirm the install — the mana
 ## Notes
 - Scoped to `feedly.com` via `@match`. To use the same cleaning on another site, add another `// @match` line in the header.
 - Tested against a mock Feedly DOM (jsdom): all five sidebar items hidden, static and dynamically-injected Upgrade CTAs/banners hidden, legitimate content (Today, feed names, article headlines, in-article controls) preserved, and explicit blank-page regression guards (app root and `<main>` never hidden, nodes hidden not deleted) — 20/20 checks on v1.1, and v1.1 is field-verified live (see Status above).
+
+## Inspect from the terminal
+
+    node inspect.mjs
+
+Prints the bundled sidebar labels and script metadata as JSON and checks
+JavaScript syntax without executing the userscript. It does not open the site,
+read browser state, or reproduce the browser-only behavior.
