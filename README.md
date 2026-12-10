@@ -1,7 +1,10 @@
 # Feedly — Clean Sidebar & No Upgrade Prompts
 
-## TL;DR
-A userscript for Feedly that removes the **Create AI Feed**, **Search**, **Go to…**, **Read later**, and **Recently read** items from the left sidebar, and continuously removes any **Upgrade** button, link, or banner as it appears — including ones Feedly injects after the page loads.
+Hide selected Feedly sidebar items and upgrade prompts with a browser userscript.
+
+**On this page:** [Start here](#start-here) · [Guide](#help-and-reference)
+
+## Start here
 
 ## Install
 1. Install a userscript manager: [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
@@ -9,6 +12,14 @@ A userscript for Feedly that removes the **Create AI Feed**, **Search**, **Go to
 3. Reload Feedly. No configuration needed.
 
 **Status:** v1.1.0 is field-verified on the author's own Feedly account (2026-10-24) — page loads normally, the five sidebar items are gone, and Upgrade prompts are hidden as they appear.
+
+## Help and reference
+
+<details>
+<summary>Usage and troubleshooting</summary>
+
+## TL;DR
+A userscript for Feedly that removes the **Create AI Feed**, **Search**, **Go to…**, **Read later**, and **Recently read** items from the left sidebar, and continuously removes any **Upgrade** button, link, or banner as it appears — including ones Feedly injects after the page loads.
 
 ## How it works
 - **Hide, never delete (v1.1 fix):** v1.0 deleted matched nodes from the DOM — Feedly is a React app, React kept references to the deleted nodes and crashed on its next render, giving a blank page. v1.1 only ever sets `display: none` on matched elements; the nodes stay in the DOM under React's control, so the app cannot crash that way. Hard guards also refuse to hide anything that wraps the app root, the article stream, or a `<main>`/`<article>`.
@@ -31,3 +42,5 @@ Open the new `feedly-clean-sidebar.user.js` and confirm the install — the mana
 Prints the bundled sidebar labels and script metadata as JSON and checks
 JavaScript syntax without executing the userscript. It does not open the site,
 read browser state, or reproduce the browser-only behavior.
+
+</details>
